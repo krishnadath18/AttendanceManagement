@@ -1,0 +1,73 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ea666a 0%, #190f22 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .login-wrapper {
+    text-align: center;
+    color: #fff;
+  }
+  
+  .login-title {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+  }
+  
+  .container {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    padding: 30px 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  
+  .container h2 {
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  
+  .container input,
+  .container select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 16px 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+  }
+  
+  .container select {
+    background-color: rgba(255, 255, 255, 0.8);
+  }
+  
+  .container input[type="file"] {
+    background: none;
+    color: #fff;
+  }
+  
+  .container button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .container button:hover {
+    background-color: #45a049;
+  }
+  

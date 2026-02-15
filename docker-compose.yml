@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # MongoDB database service
+  mongodb:
+    image: mongo:7.0
+    container_name: attendance_mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: college
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - attendance_network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  # Backend API server
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: attendance_server
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: mongodb://mongodb:27017/college
+      JWT_SECRET: ${JWT_SECRET:-your_super_secret_jwt_key_change_in_production}
+      CLIENT_URL: http://localhost:3000
+    ports:
+      - "5000:5000"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - attendance_network
+    healthcheck:
+      test: wget --no-verbose --tries=1 --spider http://localhost:5000/health || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # React frontend (development only)
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.dev
+    container_name: attendance_client
+    restart: unless-stopped
+    environment:
+      REACT_APP_API_URL: http://localhost:5000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - server
+    networks:
+      - attendance_network
+    volumes:
+      - ./client/src:/app/src
+    stdin_open: true
+    profiles:
+      - development
+
+networks:
+  attendance_network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    driver: local
