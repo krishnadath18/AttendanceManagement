@@ -164,10 +164,3 @@ sampleproject/
 └── README.md
 ```
 
-## 📝 License
-
-ISC
-
-## 👨‍💻 Author
-
-Built with ❤️ for resume project demonstration
